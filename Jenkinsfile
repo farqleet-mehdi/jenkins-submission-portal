@@ -1,6 +1,6 @@
 pipeline {
-    // Replace Fa23-BAI-059 with your registration number (lowercase)
-    agent { label 'Fa23-BAI-059-linux' }
+    // Run on the agent with this label
+    agent { label 'fa23-bai-059-linux' }
 
     options { skipDefaultCheckout() }
 
@@ -74,5 +74,6 @@ pipeline {
         }
     }
 }
+
 
 
