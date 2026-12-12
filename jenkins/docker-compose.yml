@@ -1,0 +1,45 @@
+name: ${REG}-jenkins
+
+services:
+  controller:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: ${REG}-jenkins-controller
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+    networks: [jenkins-net]
+    cpus: "1.0"
+    mem_limit: 1536m
+    restart: unless-stopped
+
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: ${REG}-jenkins-agent
+    depends_on: [controller]
+    environment:
+      JENKINS_URL: http://${REG}-jenkins-controller:8080
+      JENKINS_AGENT_NAME: ${REG}-linux
+      JENKINS_SECRET: ${AGENT_SECRET:-}
+      JENKINS_WEB_SOCKET: "true"
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+    volumes:
+      - agent-workspace:/home/jenkins/agent
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [jenkins-net]
+    cpus: "1.0"
+    mem_limit: 1g
+    restart: unless-stopped
+
+volumes:
+  jenkins-home:
+    name: ${REG}-jenkins-home
+  agent-workspace:
+    name: ${REG}-agent-workspace
+
+networks:
+  jenkins-net:
+    name: ${REG}-jenkins-network
