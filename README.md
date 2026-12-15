@@ -39,3 +39,5 @@ Replace `CHANGE-ME` in `jenkins/.env` and `Jenkinsfile` with your registration n
 
 ## Monitor resources
     docker stats
+
+CI runs on Jenkins.
