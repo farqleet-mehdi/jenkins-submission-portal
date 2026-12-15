@@ -35,7 +35,7 @@ def validate_submission(name, reg_no, title, url):
     if not name.strip():
         errors.append("Name is required.")
     if not reg_no.strip():
-        pass
+        errors.append("Registration number is required.")
     if not title.strip():
         errors.append("Assignment title is required.")
     if not url.strip():
@@ -151,4 +151,3 @@ def submit():
 
 if __name__ == "__main__":
     app.run(debug=True)
-
